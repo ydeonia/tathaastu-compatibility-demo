@@ -217,7 +217,9 @@ export default function App() {
     setLoading(l => ({ ...l, pdf: true }));
     setError(null);
     try {
-      const res = await fetch(`${API}/compatibility/pdf`, {
+      // Birth Report for the bride's chart: POST /v1/kundli/birth-report
+      const params = new URLSearchParams({ lang: 'en', edition: 'predictive', forecast_years: '10' });
+      const res = await fetch(`${API}/compatibility/pdf?${params}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -226,7 +228,8 @@ export default function App() {
           time_of_birth: bride.time,
           latitude: parseFloat(bride.lat),
           longitude: parseFloat(bride.lon),
-          lang: 'en'
+          timezone: 'Asia/Kolkata',
+          place: bride.city
         })
       });
       if (!res.ok) {

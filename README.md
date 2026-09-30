@@ -17,7 +17,7 @@ Browser (React) --> Express Backend (adds API key) --> TathaAstu API
 - Input bride and groom birth details (DOB, time, location)
 - **Score** - Ashtakoot Guna Milan score with animated ring chart
 - **Report** - Full human-readable compatibility insights
-- **PDF** - Downloadable Kundli PDF report
+- **PDF** - Downloadable Birth Report PDF (the bride's chart)
 - Koota breakdown (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi)
 - Domain scores with progress bars (Emotional, Romantic, Marriage, Children, Finance, Soul)
 - Dosha detection (Manglik, Nadi, Bhakoot)
@@ -26,7 +26,7 @@ Browser (React) --> Express Backend (adds API key) --> TathaAstu API
 
 ### 1. Get an API Key
 
-Sign up at [tathaastuapi.com/dashboard](https://tathaastuapi.com/dashboard) (free tier: 1,000 requests/month).
+Sign up at [tathaastuapi.com/dashboard](https://tathaastuapi.com/dashboard) (free tier: 500 requests/month).
 
 ### 2. Clone and Install
 
@@ -80,7 +80,7 @@ Frontend (React + Vite)          Backend (Express)              TathaAstu API
 ========================         =====================          ====================
 /compatibility/score    ----->   GET  /api/compat/score  ----->  /v1/compatibility/score
 /compatibility/report   ----->   POST /api/compat/report ----->  /v1/compatibility/report
-/compatibility/pdf      ----->   POST /api/compat/pdf    ----->  /v1/kundli/premium-report
+/compatibility/pdf      ----->   POST /api/compat/pdf    ----->  /v1/kundli/birth-report
 ```
 
 - Frontend has **zero API keys** - all requests go through the backend proxy

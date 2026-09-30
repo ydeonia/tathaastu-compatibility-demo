@@ -64,10 +64,16 @@ app.post('/api/compatibility/report', async (req, res) => {
   }
 });
 
-// Proxy: POST /api/compatibility/pdf -> POST api.tathaastuapi.com/v1/kundli/premium-report
+// Proxy: POST /api/compatibility/pdf -> POST api.tathaastuapi.com/v1/kundli/birth-report
+// Forwards the lang, edition and forecast_years query parameters; the body is the birth details.
 app.post('/api/compatibility/pdf', async (req, res) => {
   try {
-    const response = await fetch(`${API_URL}/v1/kundli/premium-report`, {
+    const query = new URLSearchParams();
+    for (const key of ['lang', 'edition', 'forecast_years']) {
+      if (req.query[key] !== undefined) query.set(key, req.query[key]);
+    }
+    const qs = query.toString();
+    const response = await fetch(`${API_URL}/v1/kundli/birth-report${qs ? `?${qs}` : ''}`, {
       method: 'POST',
       headers: {
         'X-API-Key': API_KEY,
